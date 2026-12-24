@@ -1,0 +1,24 @@
+name: Sincronizar atendimento com o Radar
+# Copia o Radar Horizontal (radar-energia) para o ramo gh-pages (atendimento.horizontalmodapraia.com).
+on:
+  schedule: [{ cron: '*/15 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: pub }
+      - run: git clone --depth 1 https://github.com/luizcastrosax/radar-energia src
+      - run: tools/montar.sh src pub
+      - name: Publicar se mudou
+        working-directory: pub
+        run: |
+          git add -A
+          git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
+          git -c user.name="sync-bot" -c user.email="sync-bot@users.noreply.github.com" commit -qm "Sincroniza com radar-energia ($(git -C ../src rev-parse --short HEAD))"
+          git push -q origin gh-pages
