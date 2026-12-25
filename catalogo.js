@@ -38,12 +38,12 @@ window.CATALOGO = (() => {
   const CSS = `<style>
     .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
     .cat-it{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-    .cat-it .ft{aspect-ratio:1/1;display:grid;place-items:center;font-size:54px;background:linear-gradient(150deg,#0f1d66,#16297a)}
+    .cat-it .ft{aspect-ratio:1/1;display:grid;place-items:center;font-size:54px;background:linear-gradient(150deg,var(--card2),#E6DFCF)}
     .cat-it .ft img{width:100%;height:100%;object-fit:cover}
     .cat-it .bd{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
     .cat-it h3{margin:0;font-size:15px;line-height:1.25}.cat-it p{margin:0;color:var(--mute);font-size:12.5px;line-height:1.4;flex:1}
     .cat-it small{color:var(--gold);font-weight:700;font-size:11.5px}
-    .cat-it a.btn{margin-top:6px;background:var(--neon);color:#0a1036;font-size:13px}
+    .cat-it a.btn{margin-top:6px;background:var(--ink);color:#F4F0E7;border:0;font-size:13px}
     .cat-cond{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 12px}
     .cat-cond div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.cat-cond b{display:block;font-size:13.5px}.cat-cond span{color:var(--mute);font-size:12px}
     .cat-passos{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:13.5px;line-height:1.6}.cat-passos b{color:var(--ink)}
@@ -54,7 +54,7 @@ window.CATALOGO = (() => {
   // ---------- página pública ----------
   async function publico(ref) {
     $('#bar').hidden = true; modoCliente();
-    document.title = 'T-Shirt Horizontal · Catálogo';
+    document.title = 'Horizontal · Catálogo';
     $('#sub').textContent = 'CATÁLOGO DIGITAL';
     app.innerHTML = '<div class="spin">CARREGANDO O CATÁLOGO…</div>';
     let quem = '';
@@ -70,7 +70,7 @@ window.CATALOGO = (() => {
     const zapTxt = `Olá! Vi o catálogo da T-Shirt Horizontal${quem ? ' (consultor ' + quem + ')' : ''} e quero tirar uma dúvida.`;
     app.innerHTML = `${CSS}<div class="hero"><img src="logo.jpg" alt="T-Shirt Horizontal"></div>
       ${meuChat ? `<div class="card" style="border-color:var(--gold)"><h3 style="margin:0 0 6px">Você já tem um pedido com a gente</h3><p class="lead" style="margin:0 0 10px">Acompanhe a conversa com o seu consultor e o andamento da produção na fábrica.</p><a class="btn" href="?chat=${esc(meuChat)}" style="display:flex">💬 Acompanhar meu pedido</a></div>` : ''}
-      <h1>Catálogo T-Shirt Horizontal</h1><p class="lead">${esc(dados.intro || INTRO)}</p>
+      <h1>Catálogo Horizontal</h1><p class="lead">${esc(dados.intro || INTRO)}</p>
       ${linhas.length > 1 ? `<div class="chips" id="catL" style="margin:4px 0 12px"><button type="button" class="chip on" data-l="">Tudo</button>${linhas.map(l => `<button type="button" class="chip" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
       <div class="cat-grid" id="catG">${itens.map(i => `<div class="cat-it" data-l="${esc(i.linha || '')}">
         <div class="ft">${i.foto ? `<img src="${esc(fotoUrl(i.foto))}" alt="${esc(i.nome)}" loading="lazy">` : esc(i.icone || '👕')}</div>
@@ -80,7 +80,7 @@ window.CATALOGO = (() => {
       <div class="cat-cond">${CONDICOES.map(([ic, t, d]) => `<div><b>${ic} ${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
       <h2>Como funciona</h2>
       <ol class="cat-passos"><li><b>Escolha a peça</b> e toque em "Quero orçamento".</li><li><b>Conte a quantidade e a data</b> e mande a sua arte. O pedido chega direto ao seu consultor.</li><li><b>Converse com o consultor</b> por aqui: orçamento, arte e grade de tamanhos.</li><li><b>Aprove a arte e pague a entrada</b>, e o pedido vai para a fábrica.</li><li><b>Acompanhe a produção</b> pela mesma conversa até a entrega.</li></ol>
-      <div class="cat-fim"><a class="btn" href="${orc}" style="background:var(--neon);color:#0a1036">🧾 Pedir orçamento</a>${tel ? `<a class="btn zap" href="${esc(zapUrl(tel, zapTxt))}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>` : ''}</div>
+      <div class="cat-fim"><a class="btn" href="${orc}" style="background:var(--neon);color:#fff;border:0">🧾 Pedir orçamento</a>${tel ? `<a class="btn zap" href="${esc(zapUrl(tel, zapTxt))}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>` : ''}</div>
       <p class="lead" style="font-size:12px">${dados.instagram ? `📷 ${esc(dados.instagram)} · ` : ''}${esc(dados.cidade || 'Maceió/AL')}. Não quer receber contatos? <a href="?sair">Clique aqui</a>.</p>`;
     const fl = $('#catL');
     if (fl) fl.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; fl.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
@@ -89,16 +89,16 @@ window.CATALOGO = (() => {
 
   // ---------- bloco do vendedor (aba Orçamentos) ----------
   const textoCatalogo = link => `Olá! Aqui é ${meuNome() || 'a equipe'}, da T-Shirt Horizontal. 👕\n\nSegue o nosso catálogo digital: camisas para eventos, fardamento, polos, moda praia e fitness, direto da fábrica. Escolha a peça e toque em "Quero orçamento", que o pedido chega direto para mim.\n\n${link}\n\n${LINK_SEGURO}`;
-  const textoSite = (site, cat) => `Olá! Aqui é ${meuNome() || 'a equipe'}, da Horizontal. 👕\n\nConheça a nossa fábrica (moda praia, fitness, camisaria, eventos e fardamento):\n${site}\n\nE o catálogo digital, com o botão "Quero orçamento" em cada peça, que o pedido chega direto para mim:\n${cat}\n\n${LINK_SEGURO}`;
+  const textoSite = (site, cat) => `Olá! Aqui é ${meuNome() || 'a equipe'}, da Horizontal. 👕\n\nConheça a nossa loja virtual (moda praia, fitness e camisaria, com compra pelo site):\n${site}\n\nE o catálogo digital, com o botão "Quero orçamento" em cada peça, que o pedido chega direto para mim:\n${cat}\n\n${LINK_SEGURO}`;
   function cartao(el) {
     const link = linkCatalogo(ME.id);
     const site = window.linkSite ? window.linkSite(ME.id) : 'https://horizontalmodapraia.com/';
-    el.innerHTML = `<div class="card" style="border-color:var(--gold)"><h3 style="margin:0 0 4px">📖 Catálogo digital e 🌐 site</h3>
-      <p class="lead" style="margin:0 0 8px;font-size:13px">Mande primeiro o catálogo. Cada peça tem o botão "Quero orçamento", que traz o pedido para você aqui no Radar. O site da marca também vai com o seu link: quem pedir orçamento por ele cai na sua carteira.</p>
+    el.innerHTML = `<div class="card" style="border-color:var(--gold)"><h3 style="margin:0 0 4px">📖 Catálogo digital e 🛍️ loja virtual</h3>
+      <p class="lead" style="margin:0 0 8px;font-size:13px">Mande primeiro o catálogo. Cada peça tem o botão "Quero orçamento", que traz o pedido para você aqui no Radar. A loja virtual (Nuvemshop) é para quem quer comprar direto, com carrinho e Pix.</p>
       <div class="link">${esc(link)}</div>
       <div class="acts"><button class="sm" data-k="zap">💬 Catálogo no WhatsApp</button><button class="sm alt" data-k="cp">Copiar mensagem</button><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Ver catálogo</a></div>
       <div class="link" style="margin-top:10px">${esc(site)}</div>
-      <div class="acts"><button class="sm" data-k="szap">🌐 Site + catálogo no WhatsApp</button><button class="sm alt" data-k="scp">Copiar mensagem</button><a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Ver site</a></div></div>`;
+      <div class="acts"><button class="sm" data-k="szap">🛍️ Loja + catálogo no WhatsApp</button><button class="sm alt" data-k="scp">Copiar mensagem</button><a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Ver loja</a></div></div>`;
     el.onclick = async e => {
       const b = e.target.closest('[data-k]'); if (!b) return;
       const k = b.dataset.k, txt = k[0] === 's' ? textoSite(site, link) : textoCatalogo(link);
