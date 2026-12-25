@@ -4,17 +4,22 @@
 #   /            -> horizontal/   (raiz sem parâmetros de cliente vai para o site)
 #   /config.js, /supabase.js, /data/ -> raiz do radar-energia
 #   /fabrica/    -> fabrica/
+#   /app/        -> horizontal/   (o app da equipe: Horizontal Company, com manifesto próprio)
 set -euo pipefail
 SRC=$1; PUB=$2
 rsync -a --delete --exclude .git --exclude CNAME --exclude .nojekyll --exclude fabrica --exclude data \
   --exclude config.js --exclude supabase.js --exclude horizontal "$SRC/horizontal/" "$PUB/"
 rsync -a --delete "$SRC/fabrica/" "$PUB/fabrica/"
+mkdir -p "$PUB/app"
+rsync -a --delete "$SRC/horizontal/" "$PUB/app/"
+# a raiz é das páginas do cliente: sem manifesto, para não instalar como app
+sed -i 's#<link rel="manifest" href="app.webmanifest">##' "$PUB/index.html"
 rsync -a --delete "$SRC/data/" "$PUB/data/"
 cp "$SRC/config.js" "$SRC/supabase.js" "$PUB/"
 mkdir -p "$PUB/horizontal"
 cat > "$PUB/horizontal/index.html" <<'H'
-<!DOCTYPE html><meta charset="utf-8"><title>Radar Horizontal</title>
-<script>location.replace('https://luizcastrosax.github.io/radar-energia/horizontal/'+location.search+location.hash)</script>
+<!DOCTYPE html><meta charset="utf-8"><title>Horizontal Company</title>
+<script>location.replace('/app/'+location.search+location.hash)</script>
 H
 # Raiz sem parâmetro de cliente (catálogo, orçamento, conversa...) leva ao site oficial.
 python3 - "$PUB/index.html" <<'P'
